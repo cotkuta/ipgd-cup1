@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPGD CUP BARSELA 2026</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* Latar belakang dengan 1 logo tunggal bernuansa emas di tengah, dipadu efek cahaya dan nuansa gelap */
+            background-color: #050f0a;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.12) 0%, transparent 70%),
+                linear-gradient(rgba(5, 15, 10, 0.92), rgba(5, 15, 10, 0.96)),
+                url('logo.png');
+            background-repeat: no-repeat, no-repeat, no-repeat;
+            background-position: center, center, center;
+            background-size: cover, cover, 400px; /* Ukuran tunggal logo di tengah (bisa diatur misal 400px) */
+            /* Memberikan efek filter warna emas pada logo tunggal di latar belakang */
+            background-blend-mode: normal, normal, luminosity;
+            filter: drop-shadow(0 0 20px rgba(0,0,0,0.8));
+            color: #e2e8f0;
+            margin: 0;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Wrapper khusus agar filter tidak mengganggu elemen anak secara berlebihan */
+        body > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Lapisan khusus untuk menampilkan watermark logo tunggal dengan nuansa warna emas */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('logo.png');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 450px; /* Sesuaikan ukuran logo tunggal di sini */
+            opacity: 0.12; /* Tingkat transparan logo */
+            filter: sepia(1) saturate(6) hue-rotate(5deg) brightness(1.2); /* Menyesuaikan warna ke warna emas */
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        h1 {
+            text-align: center;
+            color: #34d399;
+            margin-bottom: 35px;
+            letter-spacing: 3px;
+            border-bottom: 3px solid #10b981;
+            padding-bottom: 12px;
+            font-size: 28px;
+            text-shadow: 0 0 15px rgba(52, 211, 153, 0.5), 0 3px 6px rgba(0,0,0,0.8);
+            text-transform: uppercase;
+        }
+
+        .tournament-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            overflow-x: auto;
+            width: 100%;
+            padding: 20px 0;
+        }
+
+        .side {
+            display: flex;
+            gap: 15px;
+        }
+
+        .round {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            gap: 14px;
+        }
+
+        /* Desain Kolom Matchup dengan Efek Glow / Bersinar */
+        .matchup {
+            display: flex;
+            flex-direction: column;
+            width: 155px;
+            background: linear-gradient(135deg, rgba(13, 38, 28, 0.9) 0%, rgba(7, 21, 16, 0.9) 100%);
+            border: 2px solid #10b981;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.25), 0 6px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            overflow: hidden;
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+
+        .matchup:hover {
+            transform: translateY(-4px);
+            border-color: #34d399;
+            box-shadow: 0 0 20px rgba(52, 211, 153, 0.6), 0 10px 20px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .team {
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #f1f5f9;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .team:first-child {
+            border-bottom: 2px solid rgba(16, 185, 129, 0.4);
+        }
+
+        .team.bye {
+            color: #64748b;
+            font-style: italic;
+            font-weight: normal;
+        }
+
+        /* Panggung Tengah (Final) dengan Efek Glow Khusus */
+        .center-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(16, 56, 39, 0.9) 0%, rgba(8, 29, 20, 0.9) 100%);
+            border: 3px dashed #34d399;
+            border-radius: 12px;
+            min-width: 180px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 0 20px rgba(52, 211, 153, 0.35), 0 8px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .center-stage h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #34d399;
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+        }
+
+        .trophy {
+            font-size: 30px;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+        }
+
+        .champion-name {
+            font-size: 12px;
+            font-weight: bold;
+            color: #94a3b8;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>IPGD CUP BARSELA 2026</h1>
+
+    <div class="tournament-wrapper">
+
+        <!-- ===== SISI KIRI ===== -->
+        <div class="side">
+            <!-- Putaran 1 Kiri -->
+            <div class="round">
+                <div class="matchup">
+                    <div class="team">COT KUTA</div>
+                    <div class="team">RAS B</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">MY SOCCER</div>
+                    <div class="team">MATSATIGA A</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">ZUDI FC</div>
+                    <div class="team">MIN 8 ABAR</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">JR 7 FC BB2</div>
+                    <div class="team">KUDA LAUT</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">PERSUT JR</div>
+                    <div class="team">LANTAK FC</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">RISKI MOVIE</div>
+                    <div class="team bye">(Lolos Otomatis)</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">MATSANDA B</div>
+                    <div class="team bye">(Lolos Otomatis)</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">DIDA FC</div>
+                    <div class="team">ATHALOEN</div>
+                </div>
+            </div>
+
+            <!-- Putaran 2 Kiri (16 Besar) -->
+            <div class="round">
+                <div class="matchup">
+                    <div class="team">-</div>
+                    <div class="team">-</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">-</div>
+                    <div class="team">-</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">-</div>
+                    <div class="team">-</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">-</div>
+                    <div class="team">-</div>
+                </div>
+            </div>
+
+            <!-- Semifinal Kiri -->
+            <div class="round">
+                <div class="matchup">
+                    <div class="team">-</div>
+                    <div class="team">-</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">-</div>
+                    <div class="team">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TENGAH (FINAL) ===== -->
+        <div class="center-stage">
+            <div class="trophy">🏆</div>
+            <h3>PUNCAK FINAL</h3>
+            <div class="champion-name">-</div>
+        </div>
+
+        <!-- ===== SISI KANAN ===== -->
+        <div class="side">
+            <!-- Semifinal Kanan -->
+            <div class="round">
+                <div class="matchup">
+                    <div class="team">-</div>
+                    <div class="team">-</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">-</div>
+                    <div class="team">-</div>
+                </div>
+            </div>
+
+            <!-- Putaran 2 Kanan (16 Besar) -->
+            <div class="round">
+                <div class="matchup">
+                    <div class="team">-</div>
+                    <div class="team">-</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">-</div>
+                    <div class="team">-</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">-</div>
+                    <div class="team">-</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">-</div>
+                    <div class="team">-</div>
+                </div>
+            </div>
+
+            <!-- Putaran 1 Kanan (Babak Awal + Bay) -->
+            <div class="round">
+                <div class="matchup">
+                    <div class="team">SSB PUTRA PDS</div>
+                    <div class="team">MATSATIGA B</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">PSMB</div>
+                    <div class="team bye">(Lolos Otomatis)</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">CALANG FC</div>
+                    <div class="team">RAS A</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">ANONYMOUS</div>
+                    <div class="team">RAWA SAKTI</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">GAMPA JR</div>
+                    <div class="team">RADO FC</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">MUDA SEUDANG</div>
+                    <div class="team bye">(Lolos Otomatis)</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">PSGD</div>
+                    <div class="team bye">(Lolos Otomatis)</div>
+                </div>
+                <div class="matchup">
+                    <div class="team">MATSANDA A</div>
+                    <div class="team">SIBAK AGAM FC</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
